@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tangkap Bintang</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      font-family: Arial, sans-serif;
+      background: #111827;
+      color: white;
+    }
+
+    main {
+      width: min(92vw, 430px);
+      text-align: center;
+    }
+
+    h1 { margin-bottom: 8px; }
+
+    .info {
+      display: flex;
+      justify-content: space-between;
+      margin: 18px 0;
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+    #area-game {
+      position: relative;
+      height: 520px;
+      overflow: hidden;
+      border: 3px solid #facc15;
+      border-radius: 18px;
+      background: linear-gradient(160deg, #1e3a8a, #312e81);
+      touch-action: manipulation;
+    }
+
+    #bintang {
+      position: absolute;
+      width: 64px;
+      height: 64px;
+      border: 0;
+      border-radius: 50%;
+      background: #facc15;
+      color: #713f12;
+      font-size: 32px;
+      cursor: pointer;
+      box-shadow: 0 0 20px #fde047;
+    }
+
+    #mulai {
+      margin-top: 20px;
+      border: 0;
+      border-radius: 10px;
+      padding: 14px 24px;
+      background: #facc15;
+      color: #422006;
+      font-size: 17px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Tangkap Bintang</h1>
+    <p>Tekan bintang sebanyak mungkin sebelum waktu habis.</p>
+
+    <div class="info">
+      <span>Skor: <span id="skor">0</span></span>
+      <span>Waktu: <span id="waktu">20</span> dtk</span>
+    </div>
+
+    <div id="area-game">
+      <button id="bintang" hidden aria-label="Tangkap bintang">★</button>
+    </div>
+
+    <button id="mulai">Mulai Game</button>
+  </main>
+
+  <script>
+    const areaGame = document.getElementById("area-game");
+    const bintang = document.getElementById("bintang");
+    const skorTeks = document.getElementById("skor");
+    const waktuTeks = document.getElementById("waktu");
+    const mulai = document.getElementById("mulai");
+
+    let skor = 0;
+    let waktu = 20;
+    let permainanAktif = false;
+    let timer;
+
+    function pindahkanBintang() {
+      const maxX = areaGame.clientWidth - bintang.offsetWidth;
+      const maxY = areaGame.clientHeight - bintang.offsetHeight;
+
+      bintang.style.left = Math.random() * maxX + "px";
+      bintang.style.top = Math.random() * maxY + "px";
+    }
+
+    function mulaiGame() {
+      skor = 0;
+      waktu = 20;
+      permainanAktif = true;
+
+      skorTeks.textContent = skor;
+      waktuTeks.textContent = waktu;
+      mulai.textContent = "Game Berjalan";
+      mulai.disabled = true;
+      bintang.hidden = false;
+      pindahkanBintang();
+
+      timer = setInterval(() => {
+        waktu--;
+        waktuTeks.textContent = waktu;
+
+        if (waktu <= 0) {
+          clearInterval(timer);
+          permainanAktif = false;
+          bintang.hidden = true;
+          mulai.disabled = false;
+          mulai.textContent = "Main Lagi";
+          alert("Waktu habis. Skor Anda: " + skor);
+        }
+      }, 1000);
+    }
+
+    bintang.addEventListener("click", () => {
+      if (!permainanAktif) return;
+      skor++;
+      skorTeks.textContent = skor;
+      pindahkanBintang();
+    });
+
+    mulai.addEventListener("click", mulaiGame);
+  </script>
+</body>
+</html>
